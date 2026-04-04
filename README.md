@@ -41,11 +41,22 @@ npm run build
 npm run validate
 ```
 
+### Local credentials
+
+The runner now loads `.env.local` automatically.
+
+The current local setup supports:
+
+- Azure OpenAI `gpt-5.4`
+- Anthropic
+- Google
+- extra saved provider keys for future expansion
+
 ### Run one public baseline
 
 ```bash
-OPENAI_API_KEY=... npm run benchmark:run -- \
-  --model openai:gpt-5.2 \
+npm run benchmark:run -- \
+  --model azure:gpt-5.4 \
   --split dev_public
 ```
 

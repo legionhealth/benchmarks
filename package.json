@@ -21,7 +21,8 @@
     "@ai-sdk/openai": "3.0.50",
     "ai": "6.0.146",
     "ajv": "8.18.0",
-    "ajv-formats": "3.0.1"
+    "ajv-formats": "3.0.1",
+    "openai": "6.33.0"
   },
   "devDependencies": {
     "@types/node": "25.5.2",

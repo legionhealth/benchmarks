@@ -1,9 +1,14 @@
 import { anthropic } from "@ai-sdk/anthropic";
 import { google } from "@ai-sdk/google";
 import { openai } from "@ai-sdk/openai";
+import { AzureOpenAI } from "openai";
 import { type LanguageModel, generateText } from "ai";
+import { loadLocalEnv } from "./env.js";
+
+loadLocalEnv();
 
 export const SUPPORTED_MODEL_IDS = [
+  "azure:gpt-5.4",
   "openai:gpt-5.1-chat-latest",
   "openai:gpt-5.1",
   "openai:gpt-5.2",
@@ -18,6 +23,8 @@ export const SUPPORTED_MODEL_IDS = [
 export type SupportedModelId = (typeof SUPPORTED_MODEL_IDS)[number];
 
 const MODEL_ALIASES: Record<string, SupportedModelId> = {
+  "azure:gpt-5.4": "azure:gpt-5.4",
+  "gpt-5.4": "azure:gpt-5.4",
   "gpt-5.2": "openai:gpt-5.2",
   "gpt-5.1": "openai:gpt-5.1",
   "gpt-5.1-chat-latest": "openai:gpt-5.1-chat-latest",
@@ -38,6 +45,9 @@ export function resolveModelId(raw: string): SupportedModelId {
 }
 
 export function hasRequiredEnv(modelId: SupportedModelId): boolean {
+  if (modelId.startsWith("azure:")) {
+    return Boolean(process.env.AZURE_OPENAI_ENDPOINT && process.env.AZURE_OPENAI_API_KEY);
+  }
   if (modelId.startsWith("openai:")) return Boolean(process.env.OPENAI_API_KEY);
   if (modelId.startsWith("anthropic:")) return Boolean(process.env.ANTHROPIC_API_KEY);
   if (modelId.startsWith("google:")) return Boolean(process.env.GOOGLE_GENERATIVE_AI_API_KEY);
@@ -61,6 +71,32 @@ export async function runPrompt(args: {
   modelId: SupportedModelId;
   prompt: string;
 }): Promise<string> {
+  if (args.modelId.startsWith("azure:")) {
+    const deployment =
+      process.env.AZURE_OPENAI_DEPLOYMENT_REASONING || args.modelId.slice("azure:".length);
+    const client = new AzureOpenAI({
+      endpoint: process.env.AZURE_OPENAI_ENDPOINT,
+      apiKey: process.env.AZURE_OPENAI_API_KEY,
+      apiVersion:
+        process.env.OPENAI_API_VERSION ||
+        process.env.AZURE_OPENAI_API_VERSION ||
+        "2025-03-01-preview",
+      maxRetries: 2,
+      timeout: Number(
+        process.env.AZURE_OPENAI_TIMEOUT_MS || process.env.OPENAI_TIMEOUT_MS || 1200000,
+      ),
+    });
+
+    const response = await client.responses.create({
+      model: deployment,
+      input: args.prompt,
+      reasoning: { effort: "medium" },
+      max_output_tokens: 400,
+    });
+
+    return response.output_text || "";
+  }
+
   const model = createLanguageModel(args.modelId);
   const result = await generateText({
     model,

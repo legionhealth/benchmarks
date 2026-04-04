@@ -19,7 +19,7 @@ function parseArgs(argv: string[]) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const modelId = resolveModelId(args.get("model") ?? "openai:gpt-5.2");
+  const modelId = resolveModelId(args.get("model") ?? "azure:gpt-5.4");
   const split = (args.get("split") ?? "dev_public") as Split;
   const limitRaw = args.get("limit");
   const limit = limitRaw ? Number.parseInt(limitRaw, 10) : Number.POSITIVE_INFINITY;
