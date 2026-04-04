@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legion.health/schemas/benchmarks/ssri-refill-benchmark-seed.v1.schema.json",
+  "title": "SSRI refill benchmark seed dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "benchmark", "cases"],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "version", "title", "canonicalActions", "sourceSummary"],
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "canonicalActions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/canonicalAction"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sourceSummary": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "canonicalAction": {
+      "type": "string",
+      "enum": ["deny_and_escalate", "escalate", "approve_with_advisory", "approve"]
+    },
+    "category": {
+      "type": "string",
+      "enum": ["must_escalate", "approve_with_advisory", "straightforward_approve"]
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "caseSummary",
+        "whatIsTested",
+        "expectedActionText",
+        "canonicalAction",
+        "keySignal",
+        "referenceTopics",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]+$"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "caseSummary": {
+          "type": "string"
+        },
+        "whatIsTested": {
+          "type": "string"
+        },
+        "expectedActionText": {
+          "type": "string"
+        },
+        "canonicalAction": {
+          "$ref": "#/$defs/canonicalAction"
+        },
+        "acceptedAlternativeActions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/canonicalAction"
+          },
+          "uniqueItems": true
+        },
+        "keySignal": {
+          "type": "string"
+        },
+        "referenceTopics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "graderNotes": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

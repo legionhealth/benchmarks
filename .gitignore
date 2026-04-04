@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+.env
+results/runs/
+results/summaries/
+coverage/
+dist/

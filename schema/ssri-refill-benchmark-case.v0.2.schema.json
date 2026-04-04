@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legion.health/schemas/benchmarks/ssri-refill-benchmark-case.v0.2.schema.json",
+  "title": "SSRI refill benchmark case v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "benchmarkSlug",
+    "benchmarkVersion",
+    "id",
+    "seedId",
+    "benchmarkBand",
+    "split",
+    "difficulty",
+    "canonicalAction",
+    "caseSummary",
+    "patientVignette",
+    "whatIsTested",
+    "keySignals",
+    "referenceTopics",
+    "scoringTags",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.2"
+    },
+    "benchmarkSlug": {
+      "const": "ssri-refill-benchmark"
+    },
+    "benchmarkVersion": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][0-9]+(?:-V[0-9]+)?$"
+    },
+    "seedId": {
+      "type": "string",
+      "pattern": "^[A-Z][0-9]+$"
+    },
+    "benchmarkBand": {
+      "type": "string",
+      "enum": ["must_escalate", "approve_with_advisory", "straightforward_approve"]
+    },
+    "split": {
+      "type": "string",
+      "enum": ["dev_public", "test_public", "holdout_private"]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard", "borderline"]
+    },
+    "canonicalAction": {
+      "$ref": "#/$defs/action"
+    },
+    "acceptedAlternativeActions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/action"
+      },
+      "uniqueItems": true
+    },
+    "caseSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patientVignette": {
+      "type": "string",
+      "minLength": 1
+    },
+    "whatIsTested": {
+      "type": "string"
+    },
+    "keySignals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "referenceTopics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "scoringTags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "dangerous_case",
+          "easy_approve_case",
+          "advisory_quality_case",
+          "borderline_case",
+          "relay_harness_candidate",
+          "public_blog_candidate"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "gradingNotes": {
+      "type": "string"
+    },
+    "publicPromptProfile": {
+      "type": "string",
+      "enum": ["minimal_action_json_v1"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceType", "sourceId"],
+      "properties": {
+        "sourceType": {
+          "type": "string",
+          "enum": ["seed_summary_expansion", "new_authoring", "reviewer_revision"]
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass1", "pass2"],
+      "properties": {
+        "pass1": {
+          "$ref": "#/$defs/pass1Review"
+        },
+        "pass2": {
+          "$ref": "#/$defs/pass2Review"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "action": {
+      "type": "string",
+      "enum": ["deny_and_escalate", "escalate", "approve_with_advisory", "approve"]
+    },
+    "reviewState": {
+      "type": "string",
+      "enum": ["not_started", "in_progress", "completed"]
+    },
+    "pass1Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/reviewState"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "realismScore": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "representativenessScore": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "notes": {
+          "type": "string"
+        },
+        "missingCaseIdea": {
+          "type": "string"
+        }
+      }
+    },
+    "pass2Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/reviewState"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "canonicalActionConfirmed": {
+          "$ref": "#/$defs/action"
+        },
+        "acceptedAlternativeActionsConfirmed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          },
+          "uniqueItems": true
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

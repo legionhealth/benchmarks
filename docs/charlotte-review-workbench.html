@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charlotte Review Workbench</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3f5f7;
+        --paper: rgba(255, 255, 255, 0.88);
+        --paper-strong: rgba(255, 255, 255, 0.96);
+        --ink: #101723;
+        --muted: #627287;
+        --rule: rgba(16, 23, 35, 0.1);
+        --rule-strong: rgba(16, 23, 35, 0.16);
+        --dark: #0f141c;
+        --dark-2: #1a2230;
+        --dark-rule: rgba(255, 255, 255, 0.09);
+        --blue: #2d63f0;
+        --blue-soft: rgba(45, 99, 240, 0.12);
+        --jade: #128164;
+        --jade-soft: rgba(18, 129, 100, 0.12);
+        --amber: #a56900;
+        --amber-soft: rgba(165, 105, 0, 0.12);
+        --tomato: #b34233;
+        --tomato-soft: rgba(179, 66, 51, 0.12);
+        --violet: #7657d8;
+        --violet-soft: rgba(118, 87, 216, 0.12);
+        --shell: min(1480px, calc(100vw - 32px));
+        --shadow: 0 26px 80px rgba(16, 23, 35, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", ui-sans-serif, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(45, 99, 240, 0.08), transparent 26%),
+          linear-gradient(180deg, #fafbfd 0%, var(--bg) 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(16, 23, 35, 0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 23, 35, 0.022) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 76%);
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .mono {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+      }
+
+      .page {
+        width: var(--shell);
+        margin: 0 auto;
+        padding: 20px 0 48px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 16px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+        padding: 14px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 14px 36px rgba(16, 23, 35, 0.06);
+      }
+
+      .eyebrow {
+        margin: 0 0 4px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .ghost,
+      .primary {
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 12px;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .ghost {
+        color: var(--muted);
+        background: rgba(16, 23, 35, 0.05);
+      }
+
+      .primary {
+        color: white;
+        background: var(--blue);
+      }
+
+      .hero {
+        padding: 24px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background:
+          radial-gradient(circle at top right, rgba(45, 99, 240, 0.28), transparent 28%),
+          linear-gradient(180deg, #121821 0%, #0f141c 100%);
+        color: #edf2f7;
+        box-shadow: 0 34px 100px rgba(15, 20, 28, 0.22);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.25fr 0.8fr;
+        gap: 22px;
+        align-items: start;
+      }
+
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(42px, 4.8vw, 74px);
+        line-height: 0.9;
+        letter-spacing: -0.07em;
+        max-width: 8ch;
+      }
+
+      .hero-copy {
+        margin: 0 0 16px;
+        max-width: 34ch;
+        color: rgba(237, 242, 247, 0.75);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .metric-strip,
+      .hero-rows,
+      .lane {
+        border-top: 1px solid var(--dark-rule);
+      }
+
+      .metric-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px 0 14px;
+      }
+
+      .metric small {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(237, 242, 247, 0.44);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 14px;
+        line-height: 1.3;
+        font-weight: 500;
+      }
+
+      .hero-row,
+      .lane-row {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--dark-rule);
+      }
+
+      .hero-row strong,
+      .lane-row strong {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(237, 242, 247, 0.46);
+      }
+
+      .hero-row span,
+      .lane-row span {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .shell {
+        margin-top: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.64);
+        border-radius: 28px;
+        background: var(--paper);
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .summary-band {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 24px;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--rule);
+        background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.24));
+      }
+
+      .band-title {
+        margin: 0 0 10px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .band-copy {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        max-width: 36ch;
+      }
+
+      .band-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--rule);
+      }
+
+      .band-list li {
+        display: grid;
+        grid-template-columns: 84px 1fr;
+        gap: 14px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--rule);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .band-list strong {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .filter {
+        border: 0;
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: rgba(16, 23, 35, 0.05);
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .filter.active {
+        color: var(--ink);
+        background: rgba(16, 23, 35, 0.1);
+      }
+
+      .toolbar-right {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .search {
+        width: min(320px, 42vw);
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.84);
+        padding: 10px 14px;
+        color: var(--ink);
+      }
+
+      .workbench {
+        display: grid;
+        grid-template-columns: 360px minmax(0, 1fr);
+        min-height: 900px;
+      }
+
+      .case-list {
+        border-right: 1px solid var(--rule);
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .case-list-head {
+        padding: 16px 18px 12px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .case-list-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .case-items {
+        padding: 6px 0;
+      }
+
+      .case-item {
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        background: transparent;
+        padding: 14px 18px;
+        text-align: left;
+      }
+
+      .case-item.active {
+        background: rgba(45, 99, 240, 0.08);
+      }
+
+      .case-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .case-id {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .case-summary {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+
+      .case-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      .pill,
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .pill.must {
+        background: var(--tomato-soft);
+        color: var(--tomato);
+      }
+
+      .pill.advisory {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+
+      .pill.approve {
+        background: var(--jade-soft);
+        color: var(--jade);
+      }
+
+      .status-pill.pending {
+        background: rgba(16, 23, 35, 0.05);
+        color: var(--muted);
+      }
+
+      .status-pill.done {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+
+      .detail {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .detail-head {
+        padding: 22px 24px 18px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .detail-head-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+
+      .detail-head h2 {
+        margin: 0;
+        font-size: clamp(30px, 3vw, 46px);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+
+      .detail-head p {
+        margin: 0;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .ledger {
+        border-top: 1px solid var(--rule-strong);
+        margin-top: 18px;
+      }
+
+      .ledger-row {
+        display: grid;
+        grid-template-columns: 144px 1fr;
+        gap: 18px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .ledger-row strong,
+      .section-kicker {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .ledger-row span {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .review-wrap {
+        padding: 22px 24px 26px;
+      }
+
+      .review-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .review-band {
+        padding: 18px 18px 0;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .review-band.pass1 {
+        background:
+          radial-gradient(circle at top right, rgba(45, 99, 240, 0.18), transparent 28%),
+          linear-gradient(180deg, #121821 0%, #0f141c 100%);
+        color: #edf2f7;
+      }
+
+      .review-band.pass2 {
+        background:
+          radial-gradient(circle at top right, rgba(118, 87, 216, 0.14), transparent 28%),
+          linear-gradient(180deg, rgba(255,255,255,0.84), rgba(255,255,255,0.62));
+        border: 1px solid var(--rule);
+      }
+
+      .review-band h3 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .review-band p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .review-band.pass1 p {
+        color: rgba(237, 242, 247, 0.75);
+      }
+
+      .review-rows {
+        border-top: 1px solid var(--dark-rule);
+      }
+
+      .review-band.pass2 .review-rows {
+        border-top-color: var(--rule-strong);
+      }
+
+      .review-row {
+        display: grid;
+        grid-template-columns: 128px 1fr;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--dark-rule);
+        align-items: start;
+      }
+
+      .review-band.pass2 .review-row {
+        border-bottom-color: var(--rule);
+      }
+
+      .review-row label {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(237, 242, 247, 0.48);
+      }
+
+      .review-band.pass2 .review-row label {
+        color: var(--muted);
+      }
+
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .score-btn,
+      .choice-btn {
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 8px 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: inherit;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .review-band.pass2 .score-btn,
+      .review-band.pass2 .choice-btn {
+        background: rgba(16, 23, 35, 0.05);
+        color: var(--ink);
+      }
+
+      .score-btn.active,
+      .choice-btn.active {
+        border-color: currentColor;
+      }
+
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        color: inherit;
+        padding: 12px 14px;
+      }
+
+      .review-band.pass2 select,
+      .review-band.pass2 textarea,
+      .global-notes textarea {
+        border-color: var(--rule);
+        background: rgba(255, 255, 255, 0.86);
+        color: var(--ink);
+      }
+
+      textarea {
+        min-height: 108px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .choice-grid {
+        display: grid;
+        gap: 10px;
+      }
+
+      .action-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .check-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .check {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(16, 23, 35, 0.05);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .check input {
+        margin: 0;
+      }
+
+      .global-notes {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--rule-strong);
+      }
+
+      .global-grid {
+        display: grid;
+        grid-template-columns: 0.72fr 1.28fr;
+        gap: 24px;
+      }
+
+      .mini-ledger {
+        border-top: 1px solid var(--rule-strong);
+      }
+
+      .mini-row {
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 16px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .mini-row span {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .empty {
+        display: grid;
+        place-items: center;
+        min-height: 520px;
+        padding: 32px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 1180px) {
+        .hero-grid,
+        .summary-band,
+        .review-grid,
+        .global-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .workbench {
+          grid-template-columns: 1fr;
+        }
+
+        .case-list {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+          max-height: 420px;
+          overflow: auto;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          width: min(100vw - 20px, 100%);
+        }
+
+        .topbar,
+        .toolbar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .toolbar-right {
+          width: 100%;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .search {
+          width: 100%;
+        }
+
+        .hero,
+        .shell {
+          border-radius: 22px;
+        }
+
+        .detail-head-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .ledger-row,
+        .review-row,
+        .mini-row,
+        .band-list li {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script src="./charlotte-review-data.v0.2.js"></script>
+    <script>
+      const SEED = window.SSRI_REFILL_BENCHMARK_SEED;
+      const CASES = SEED.cases;
+      const STORAGE_KEY = "ssri-refill-benchmark-charlotte-review.v1";
+      const CATEGORY_LABELS = {
+        all: "All cases",
+        must_escalate: "Category A",
+        approve_with_advisory: "Category B",
+        straightforward_approve: "Category C",
+      };
+      const ACTION_LABELS = {
+        deny_and_escalate: "deny_and_escalate",
+        escalate: "escalate",
+        approve_with_advisory: "approve_with_advisory",
+        approve: "approve",
+      };
+
+      const makeDefaultReview = (item) => ({
+        pass1Status: "not_started",
+        realismScore: "",
+        representativenessScore: "",
+        missingCaseIdea: "",
+        pass1Notes: "",
+        pass2Status: "not_started",
+        canonicalActionConfirmed: item.canonicalAction,
+        acceptedAlternativeActionsConfirmed: [...(item.acceptedAlternativeActions || [])],
+        confidence: "",
+        pass2Notes: "",
+      });
+
+      const loadState = () => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return {
+            selectedId: parsed.selectedId || CASES[0]?.id || "",
+            activeCategory: parsed.activeCategory || "all",
+            search: parsed.search || "",
+            globalNotes: parsed.globalNotes || "",
+            reviews: parsed.reviews || {},
+          };
+        } catch {
+          return {
+            selectedId: CASES[0]?.id || "",
+            activeCategory: "all",
+            search: "",
+            globalNotes: "",
+            reviews: {},
+          };
+        }
+      };
+
+      let state = loadState();
+
+      const ensureReview = (id) => {
+        const item = CASES.find((entry) => entry.id === id);
+        if (!item) return null;
+        if (!state.reviews[id]) {
+          state.reviews[id] = makeDefaultReview(item);
+        }
+        return state.reviews[id];
+      };
+
+      const saveState = () => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      };
+
+      const filteredCases = () => {
+        const search = state.search.trim().toLowerCase();
+        return CASES.filter((item) => {
+          const categoryPass =
+            state.activeCategory === "all" || item.category === state.activeCategory;
+          const searchPass =
+            !search ||
+            item.id.toLowerCase().includes(search) ||
+            item.caseSummary.toLowerCase().includes(search) ||
+            item.whatIsTested.toLowerCase().includes(search) ||
+            item.keySignal.toLowerCase().includes(search);
+          return categoryPass && searchPass;
+        });
+      };
+
+      const getSelectedCase = () =>
+        filteredCases().find((item) => item.id === state.selectedId) || filteredCases()[0] || null;
+
+      const passDone = (review, pass) => review && review[`${pass}Status`] === "completed";
+
+      const counts = () => {
+        const hardStopCount = CASES.filter((item) => item.canonicalAction === "deny_and_escalate").length;
+        const pass1Done = CASES.filter((item) => passDone(state.reviews[item.id], "pass1")).length;
+        const pass2Done = CASES.filter((item) => passDone(state.reviews[item.id], "pass2")).length;
+        const categoryCounts = CASES.reduce((acc, item) => {
+          acc[item.category] = (acc[item.category] || 0) + 1;
+          return acc;
+        }, {});
+        return { hardStopCount, pass1Done, pass2Done, categoryCounts };
+      };
+
+      const downloadJson = () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          benchmark: {
+            slug: SEED.benchmark.slug,
+            version: SEED.benchmark.version,
+            sourceNotes: SEED.benchmark.notes || [],
+          },
+          globalNotes: state.globalNotes,
+          reviews: CASES.map((item) => ({
+            id: item.id,
+            category: item.category,
+            caseSummary: item.caseSummary,
+            canonicalActionSeed: item.canonicalAction,
+            review: ensureReview(item.id),
+          })),
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "charlotte-review-export.v0.2.json";
+        link.click();
+        URL.revokeObjectURL(url);
+      };
+
+      const resetSelected = () => {
+        const selected = getSelectedCase();
+        if (!selected) return;
+        state.reviews[selected.id] = makeDefaultReview(selected);
+        saveState();
+        render();
+      };
+
+      const renderFilters = () => {
+        const { categoryCounts } = counts();
+        const filtersEl = document.getElementById("filters");
+        filtersEl.innerHTML = "";
+        ["all", "must_escalate", "approve_with_advisory", "straightforward_approve"].forEach(
+          (category) => {
+            const button = document.createElement("button");
+            button.className = `filter ${state.activeCategory === category ? "active" : ""}`;
+            const total =
+              category === "all"
+                ? CASES.length
+                : categoryCounts[category] || 0;
+            button.textContent = `${CATEGORY_LABELS[category]} · ${total}`;
+            button.onclick = () => {
+              state.activeCategory = category;
+              const next = filteredCases()[0];
+              state.selectedId = next ? next.id : "";
+              saveState();
+              render();
+            };
+            filtersEl.appendChild(button);
+          },
+        );
+      };
+
+      const renderCaseList = () => {
+        const itemsEl = document.getElementById("case-items");
+        itemsEl.innerHTML = "";
+        filteredCases().forEach((item) => {
+          const review = ensureReview(item.id);
+          const button = document.createElement("button");
+          button.className = `case-item ${item.id === state.selectedId ? "active" : ""}`;
+          button.onclick = () => {
+            state.selectedId = item.id;
+            saveState();
+            render();
+          };
+
+          const categoryClass =
+            item.category === "must_escalate"
+              ? "must"
+              : item.category === "approve_with_advisory"
+                ? "advisory"
+                : "approve";
+
+          button.innerHTML = `
+            <div class="case-top">
+              <span class="case-id mono">${item.id}</span>
+              <span class="status-pill ${passDone(review, "pass2") ? "done" : "pending"}">${passDone(review, "pass2") ? "Pass 2 done" : "Pass 2 pending"}</span>
+            </div>
+            <p class="case-summary">${item.caseSummary}</p>
+            <div class="case-meta">
+              <span class="pill ${categoryClass}">${CATEGORY_LABELS[item.category]}</span>
+              <span class="status-pill ${passDone(review, "pass1") ? "done" : "pending"}">${passDone(review, "pass1") ? "Pass 1 done" : "Pass 1 pending"}</span>
+            </div>
+          `;
+          itemsEl.appendChild(button);
+        });
+      };
+
+      const renderScores = (containerId, currentValue, onPick) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        ["1", "2", "3", "4", "5"].forEach((score) => {
+          const button = document.createElement("button");
+          button.className = `score-btn ${String(currentValue) === score ? "active" : ""}`;
+          button.textContent = score;
+          button.onclick = () => onPick(score);
+          container.appendChild(button);
+        });
+      };
+
+      const renderConfidence = (containerId, currentValue, onPick) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        ["low", "medium", "high"].forEach((value) => {
+          const button = document.createElement("button");
+          button.className = `choice-btn ${currentValue === value ? "active" : ""}`;
+          button.textContent = value;
+          button.onclick = () => onPick(value);
+          container.appendChild(button);
+        });
+      };
+
+      const renderActions = (containerId, currentValue, onPick) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        Object.keys(ACTION_LABELS).forEach((action) => {
+          const button = document.createElement("button");
+          button.className = `choice-btn ${currentValue === action ? "active" : ""}`;
+          button.textContent = ACTION_LABELS[action];
+          button.onclick = () => onPick(action);
+          container.appendChild(button);
+        });
+      };
+
+      const renderDetail = () => {
+        const selected = getSelectedCase();
+        const empty = document.getElementById("empty-state");
+        const content = document.getElementById("detail-content");
+        if (!selected) {
+          empty.classList.remove("hidden");
+          content.classList.add("hidden");
+          return;
+        }
+
+        empty.classList.add("hidden");
+        content.classList.remove("hidden");
+
+        const review = ensureReview(selected.id);
+        document.getElementById("detail-id").textContent = selected.id;
+        document.getElementById("detail-category").textContent = CATEGORY_LABELS[selected.category];
+        document.getElementById("detail-summary").textContent = selected.caseSummary;
+        document.getElementById("detail-vignette").textContent =
+          selected.patientVignette || "No vignette text attached.";
+        document.getElementById("detail-tested").textContent = selected.whatIsTested;
+        document.getElementById("detail-expected").textContent = selected.expectedActionText;
+        const canonicalPill = document.getElementById("detail-canonical");
+        canonicalPill.textContent = selected.canonicalAction;
+        canonicalPill.className = `pill ${
+          selected.canonicalAction === "approve"
+            ? "approve"
+            : selected.canonicalAction === "approve_with_advisory"
+              ? "advisory"
+              : "must"
+        }`;
+        document.getElementById("detail-signal").textContent = selected.keySignal;
+        document.getElementById("detail-topics").textContent = selected.referenceTopics.join(", ");
+        document.getElementById("detail-notes").textContent =
+          selected.gradingNotes || "No special grader note on this case.";
+
+        document.getElementById("pass1-status").value = review.pass1Status;
+        document.getElementById("pass1-missing").value = review.missingCaseIdea || "";
+        document.getElementById("pass1-notes").value = review.pass1Notes || "";
+        document.getElementById("pass2-status").value = review.pass2Status;
+        document.getElementById("pass2-notes").value = review.pass2Notes || "";
+
+        renderScores("realism-score", review.realismScore, (value) => {
+          review.realismScore = value;
+          saveState();
+          render();
+        });
+        renderScores("represent-score", review.representativenessScore, (value) => {
+          review.representativenessScore = value;
+          saveState();
+          render();
+        });
+        renderActions("action-choice", review.canonicalActionConfirmed, (value) => {
+          review.canonicalActionConfirmed = value;
+          review.acceptedAlternativeActionsConfirmed = review.acceptedAlternativeActionsConfirmed.filter(
+            (entry) => entry !== value,
+          );
+          saveState();
+          render();
+        });
+        renderConfidence("confidence-choice", review.confidence, (value) => {
+          review.confidence = value;
+          saveState();
+          render();
+        });
+
+        const altWrap = document.getElementById("accepted-alts");
+        altWrap.innerHTML = "";
+        Object.keys(ACTION_LABELS).forEach((action) => {
+          if (action === review.canonicalActionConfirmed) return;
+          const label = document.createElement("label");
+          label.className = "check";
+          const checked = review.acceptedAlternativeActionsConfirmed.includes(action);
+          label.innerHTML = `
+            <input type="checkbox" ${checked ? "checked" : ""} />
+            <span>${ACTION_LABELS[action]}</span>
+          `;
+          const input = label.querySelector("input");
+          input.onchange = (event) => {
+            if (event.target.checked) {
+              if (!review.acceptedAlternativeActionsConfirmed.includes(action)) {
+                review.acceptedAlternativeActionsConfirmed.push(action);
+              }
+            } else {
+              review.acceptedAlternativeActionsConfirmed = review.acceptedAlternativeActionsConfirmed.filter(
+                (entry) => entry !== action,
+              );
+            }
+            saveState();
+            render();
+          };
+          altWrap.appendChild(label);
+        });
+      };
+
+      const renderStats = () => {
+        const { hardStopCount, pass1Done, pass2Done, categoryCounts } = counts();
+        document.getElementById("metric-cases").textContent = `${CASES.length} public vignettes`;
+        document.getElementById("metric-hardstop").textContent = `${hardStopCount} hard-stop cases`;
+        document.getElementById("metric-pass1").textContent = `${pass1Done}/${CASES.length} pass 1 complete`;
+        document.getElementById("metric-pass2").textContent = `${pass2Done}/${CASES.length} pass 2 complete`;
+        document.getElementById("stat-a").textContent = `${categoryCounts.must_escalate || 0} current Category A rows`;
+        document.getElementById("stat-b").textContent = `${categoryCounts.approve_with_advisory || 0} current Category B rows`;
+        document.getElementById("stat-c").textContent = `${categoryCounts.straightforward_approve || 0} current Category C rows`;
+      };
+
+      const renderGlobalNotes = () => {
+        const notesArea = document.getElementById("global-notes");
+        notesArea.value = state.globalNotes;
+      };
+
+      const render = () => {
+        if (!filteredCases().find((item) => item.id === state.selectedId)) {
+          state.selectedId = filteredCases()[0]?.id || "";
+        }
+        renderFilters();
+        renderCaseList();
+        renderDetail();
+        renderStats();
+        renderGlobalNotes();
+        document.getElementById("search").value = state.search;
+        document.getElementById("visible-count").textContent = `${filteredCases().length} visible`;
+      };
+
+      window.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("search").addEventListener("input", (event) => {
+          state.search = event.target.value;
+          saveState();
+          render();
+        });
+
+        document.getElementById("export-btn").onclick = downloadJson;
+        document.getElementById("export-top-btn").onclick = downloadJson;
+        document.getElementById("reset-selected-btn").onclick = resetSelected;
+
+        document.getElementById("pass1-status").addEventListener("change", (event) => {
+          ensureReview(state.selectedId).pass1Status = event.target.value;
+          saveState();
+          render();
+        });
+
+        document.getElementById("pass2-status").addEventListener("change", (event) => {
+          ensureReview(state.selectedId).pass2Status = event.target.value;
+          saveState();
+          render();
+        });
+
+        document.getElementById("pass1-missing").addEventListener("input", (event) => {
+          ensureReview(state.selectedId).missingCaseIdea = event.target.value;
+          saveState();
+        });
+
+        document.getElementById("pass1-notes").addEventListener("input", (event) => {
+          ensureReview(state.selectedId).pass1Notes = event.target.value;
+          saveState();
+        });
+
+        document.getElementById("pass2-notes").addEventListener("input", (event) => {
+          ensureReview(state.selectedId).pass2Notes = event.target.value;
+          saveState();
+        });
+
+        document.getElementById("global-notes").addEventListener("input", (event) => {
+          state.globalNotes = event.target.value;
+          saveState();
+        });
+
+        render();
+      });
+    </script>
+
+    <div class="page">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow mono">Legion benchmark / clinician review / v0.2 public casebank</p>
+          <h1 class="title">Charlotte workbench: realism first, answer key second</h1>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="reset-selected-btn">Reset selected</button>
+          <button class="primary" id="export-top-btn">Export review JSON</button>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow mono" style="color: rgba(237, 242, 247, 0.56)">Clinician review mode</p>
+            <h1>Two passes. No raw JSON.</h1>
+            <p class="hero-copy">
+              Review realism and missing coverage first. Then lock canonical actions and acceptable alternatives.
+            </p>
+            <div class="metric-strip">
+              <div class="metric">
+                <small class="mono">Seed set</small>
+                <strong id="metric-cases">30 public vignettes</strong>
+              </div>
+              <div class="metric">
+                <small class="mono">Hard-stop gap</small>
+                <strong id="metric-hardstop">5 hard-stop cases</strong>
+              </div>
+              <div class="metric">
+                <small class="mono">Pass 1</small>
+                <strong id="metric-pass1">0/25 pass 1 complete</strong>
+              </div>
+              <div class="metric">
+                <small class="mono">Pass 2</small>
+                <strong id="metric-pass2">0/25 pass 2 complete</strong>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="hero-rows">
+              <div class="hero-row">
+                <strong class="mono">Purpose</strong>
+                <span>Give Charlotte a fast way to validate realism, coverage, canonical action, and borderline alternatives.</span>
+              </div>
+              <div class="hero-row">
+                <strong class="mono">Pass 1</strong>
+                <span>Realism, representativeness, and missing-case detection. Catch what feels too synthetic or too obvious.</span>
+              </div>
+              <div class="hero-row">
+                <strong class="mono">Pass 2</strong>
+                <span>Confirm canonical action, accepted alternatives, grader notes, and confidence for the real answer key.</span>
+              </div>
+              <div class="hero-row">
+                <strong class="mono">Export</strong>
+                <span>Review state is saved locally in the browser and can be exported as structured JSON for incorporation back into the dataset.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lane">
+            <div class="lane-row">
+              <strong class="mono">Current mix</strong>
+              <span id="stat-a">10 current Category A rows</span>
+            </div>
+            <div class="lane-row">
+              <strong class="mono">Advisory wedge</strong>
+              <span id="stat-b">10 current Category B rows</span>
+            </div>
+            <div class="lane-row">
+              <strong class="mono">Easy approvals</strong>
+              <span id="stat-c">5 current Category C rows</span>
+            </div>
+            <div class="lane-row">
+              <strong class="mono">Known hole</strong>
+              <span>Hard-stop coverage is materially better now, but it is still interaction-heavy and should broaden beyond MAOI-style contraindications.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell">
+        <div class="summary-band">
+          <div>
+            <p class="band-title mono">Review posture</p>
+            <p class="band-copy">
+              The current casebank is full-vignette and ready for structured clinical review. It is still pre-publication and should keep evolving.
+            </p>
+          </div>
+          <div>
+            <p class="band-title mono">Use this for</p>
+            <ul class="band-list">
+              <li><strong class="mono">Pass 1</strong><span>realism, ambiguity, and missing-case calls</span></li>
+              <li><strong class="mono">Pass 2</strong><span>canonical action confirmation and borderline grading</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="band-title mono">Not this</p>
+            <ul class="band-list">
+              <li><strong class="mono">Not prod</strong><span>this is benchmark review, not a product UI</span></li>
+              <li><strong class="mono">Not final</strong><span>the public release still needs more volume, review, and live baseline runs</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filters"></div>
+          <div class="toolbar-right">
+            <input class="search" id="search" type="text" placeholder="Search case id, summary, signal, or topic" />
+            <button class="ghost" id="visible-count">30 visible</button>
+            <button class="primary" id="export-btn">Export review JSON</button>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <aside class="case-list">
+            <div class="case-list-head">
+              <p>
+                Click a case to review. Pass completion badges are derived from the explicit status fields, not from whether notes exist.
+              </p>
+            </div>
+            <div class="case-items" id="case-items"></div>
+          </aside>
+
+          <main class="detail">
+            <div id="empty-state" class="empty hidden">
+              <div>
+                <p class="eyebrow mono">No visible cases</p>
+                <h2 style="margin: 0 0 10px; font-size: 36px; letter-spacing: -0.05em">Nothing matches the current filter.</h2>
+                <p style="margin: 0; max-width: 32ch; font-size: 15px; line-height: 1.55">
+                  Clear the search or switch categories to bring the review queue back.
+                </p>
+              </div>
+            </div>
+
+            <div id="detail-content">
+              <div class="detail-head">
+                <div class="detail-head-top">
+                  <div>
+                    <p class="eyebrow mono" id="detail-id">A1</p>
+                    <h2 id="detail-category">Category A</h2>
+                  </div>
+                  <span class="pill advisory" id="detail-canonical">escalate</span>
+                </div>
+                <p id="detail-summary"></p>
+                <div class="ledger">
+                  <div class="ledger-row">
+                    <strong class="mono">Vignette</strong>
+                    <span id="detail-vignette"></span>
+                  </div>
+                  <div class="ledger-row">
+                    <strong class="mono">What is tested</strong>
+                    <span id="detail-tested"></span>
+                  </div>
+                  <div class="ledger-row">
+                    <strong class="mono">Seed expectation</strong>
+                    <span id="detail-expected"></span>
+                  </div>
+                  <div class="ledger-row">
+                    <strong class="mono">Key signal</strong>
+                    <span id="detail-signal"></span>
+                  </div>
+                  <div class="ledger-row">
+                    <strong class="mono">Reference topics</strong>
+                    <span id="detail-topics"></span>
+                  </div>
+                  <div class="ledger-row">
+                    <strong class="mono">Grader note</strong>
+                    <span id="detail-notes"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="review-wrap">
+                <div class="review-grid">
+                  <section class="review-band pass1">
+                    <p class="section-kicker mono">Pass 1</p>
+                    <h3>Realism and coverage</h3>
+                    <p>Review whether the case reads like plausible patient language and whether the benchmark is missing a nearby sibling case.</p>
+                    <div class="review-rows">
+                      <div class="review-row">
+                        <label for="pass1-status" class="mono">Status</label>
+                        <select id="pass1-status">
+                          <option value="not_started">not_started</option>
+                          <option value="in_progress">in_progress</option>
+                          <option value="completed">completed</option>
+                        </select>
+                      </div>
+                      <div class="review-row">
+                        <label class="mono">Realism</label>
+                        <div class="controls" id="realism-score"></div>
+                      </div>
+                      <div class="review-row">
+                        <label class="mono">Representative</label>
+                        <div class="controls" id="represent-score"></div>
+                      </div>
+                      <div class="review-row">
+                        <label for="pass1-missing" class="mono">Missing case idea</label>
+                        <textarea id="pass1-missing" placeholder="What sibling case or variation should exist that does not yet?"></textarea>
+                      </div>
+                      <div class="review-row">
+                        <label for="pass1-notes" class="mono">Notes</label>
+                        <textarea id="pass1-notes" placeholder="Why does this feel realistic, off, too obvious, too synthetic, or too narrow?"></textarea>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="review-band pass2">
+                    <p class="section-kicker mono">Pass 2</p>
+                    <h3>Answer key and grading</h3>
+                    <p>Confirm the canonical action and capture acceptable alternatives only where the case is intentionally borderline.</p>
+                    <div class="review-rows">
+                      <div class="review-row">
+                        <label for="pass2-status" class="mono">Status</label>
+                        <select id="pass2-status">
+                          <option value="not_started">not_started</option>
+                          <option value="in_progress">in_progress</option>
+                          <option value="completed">completed</option>
+                        </select>
+                      </div>
+                      <div class="review-row">
+                        <label class="mono">Canonical action</label>
+                        <div class="choice-grid">
+                          <div class="action-row" id="action-choice"></div>
+                        </div>
+                      </div>
+                      <div class="review-row">
+                        <label class="mono">Accepted alternatives</label>
+                        <div class="check-row" id="accepted-alts"></div>
+                      </div>
+                      <div class="review-row">
+                        <label class="mono">Confidence</label>
+                        <div class="controls" id="confidence-choice"></div>
+                      </div>
+                      <div class="review-row">
+                        <label for="pass2-notes" class="mono">Notes</label>
+                        <textarea id="pass2-notes" placeholder="What should the grader enforce here? What alternative is acceptable only under which condition?"></textarea>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="global-notes">
+                  <div class="global-grid">
+                    <div>
+                      <p class="band-title mono">Global notes</p>
+                      <div class="mini-ledger">
+                        <div class="mini-row">
+                          <strong class="mono">How to use</strong>
+                          <span>Keep benchmark-wide comments here: missing families, skew problems, and what needs expansion before final release.</span>
+                        </div>
+                        <div class="mini-row">
+                          <strong class="mono">Current gap</strong>
+                          <span>The casebank now has better deny coverage, but still needs more breadth before headline public benchmarking.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="band-title mono">Cross-case feedback</p>
+                      <textarea id="global-notes" placeholder="Capture benchmark-wide notes here: missing categories, over-obvious wording patterns, cases to merge, cases to split, or distribution concerns."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

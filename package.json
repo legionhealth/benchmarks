@@ -1,0 +1,31 @@
+{
+  "name": "@legionhealth/ssri-refill-benchmark",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Public synthetic benchmark for psychiatric SSRI refill decision quality.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "npm run build:dataset && npm run build:review-data",
+    "build:dataset": "tsx scripts/export-public-dataset.ts",
+    "build:review-data": "tsx scripts/build-review-data.ts",
+    "validate": "node scripts/validate.mjs",
+    "benchmark:run": "tsx scripts/run-baseline.ts",
+    "benchmark:score": "tsx scripts/score-results.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "3.0.66",
+    "@ai-sdk/google": "3.0.58",
+    "@ai-sdk/openai": "3.0.50",
+    "ai": "6.0.146",
+    "ajv": "8.18.0",
+    "ajv-formats": "3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "25.5.2",
+    "tsx": "4.21.0",
+    "typescript": "6.0.2"
+  }
+}
