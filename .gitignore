@@ -1,8 +1,10 @@
-node_modules/
 .DS_Store
-.env
-.env.local
-results/runs/
-results/summaries/
-coverage/
-dist/
+**/.DS_Store
+**/.env
+**/.env.local
+**/node_modules/
+**/coverage/
+**/dist/
+**/.firecrawl/
+**/results/runs/
+**/results/summaries/

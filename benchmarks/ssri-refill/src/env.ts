@@ -56,6 +56,14 @@ export function loadLocalEnv(): void {
     process.env.GOOGLE_GENERATIVE_AI_API_KEY = process.env.GENIMI_API_KEY;
   }
 
+  if (!process.env.XAI_API_KEY && process.env.GROK_API_KEY) {
+    process.env.XAI_API_KEY = process.env.GROK_API_KEY;
+  }
+
+  if (!process.env.GROK_API_KEY && process.env.XAI_API_KEY) {
+    process.env.GROK_API_KEY = process.env.XAI_API_KEY;
+  }
+
   if (!process.env.AZURE_OPENAI_API_VERSION && process.env.OPENAI_API_VERSION) {
     process.env.AZURE_OPENAI_API_VERSION = process.env.OPENAI_API_VERSION;
   }

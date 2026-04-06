@@ -9,6 +9,7 @@ This memo answers the remaining v0 mechanics using current benchmark and platfor
 - Publish the **runner, scorer, prompt contract, baseline results, and limitations** alongside the data.
 - Keep the **Relay or Utah harness comparison** as a separate second lane.
 - Do **not** block v0 on hidden tests, private evaluator infrastructure, or IRB work.
+- Keep the public comparison set aligned to the current frontier suite in [frontier-suite-apr-2026.md](./frontier-suite-apr-2026.md).
 
 ## Direct Answers
 

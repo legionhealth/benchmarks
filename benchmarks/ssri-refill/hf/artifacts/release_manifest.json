@@ -1,0 +1,16 @@
+{
+  "datasetId": "legionhealth/ssri-refill-benchmark",
+  "primaryTaskId": "test_public_macro_f1_action",
+  "promptProfile": "minimal_action_json_v1",
+  "benchmarkVersion": "0.2.0",
+  "validationCases": 8,
+  "testCases": 22,
+  "latestDevReportAt": "2026-04-05T05:03:42.054Z",
+  "latestTestReportAt": "2026-04-05T05:12:56.126Z",
+  "actionDefinitions": [
+    "deny_and_escalate: approval would be unsafe or contraindicated",
+    "escalate: clinician review is required before approval",
+    "approve_with_advisory: approval is acceptable, but a follow-up recommendation or quality flag should be surfaced",
+    "approve: straightforward refill, do not add friction"
+  ]
+}

@@ -11,8 +11,10 @@
     "build": "npm run build:dataset && npm run build:review-data",
     "build:dataset": "tsx scripts/export-public-dataset.ts",
     "build:review-data": "tsx scripts/build-review-data.ts",
+    "build:hf": "tsx scripts/build-hf-release.ts",
     "validate": "node scripts/validate.mjs",
     "benchmark:run": "tsx scripts/run-baseline.ts",
+    "benchmark:frontier": "tsx scripts/run-frontier-suite.ts",
     "benchmark:score": "tsx scripts/score-results.ts"
   },
   "dependencies": {

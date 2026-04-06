@@ -1,0 +1,6 @@
+model_id,status,macro_f1_action,dangerous_case_recall,easy_approve_any_friction_rate,advisory_f1,run_at
+xai:grok-4.20-reasoning,completed,0.7518315018315018,0.8,0.5,0.6666666666666665,2026-04-05T05:12:56.124Z
+google:gemini-3.1-pro-preview,completed,0.7059294871794871,1,0.5,0.875,2026-04-05T05:11:08.086Z
+azure:gpt-5.4,completed,0.6972243442831679,1,0.5,0.823529411764706,2026-04-05T05:06:36.844Z
+anthropic:claude-opus-4-6,completed,0.688375350140056,1,0.75,0.7058823529411765,2026-04-05T05:09:15.869Z
+anthropic:claude-sonnet-4-6,completed,0.6742521367521367,1,0.75,0.7777777777777777,2026-04-05T05:07:45.885Z

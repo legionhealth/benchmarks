@@ -1,0 +1,13 @@
+# Hugging Face benchmark registration metadata
+# The authoritative benchmark scorer remains in this repo.
+
+name: SSRI Refill Benchmark
+description: >
+  Public synthetic benchmark for psychiatric refill decision quality.
+  This benchmark is scored with a Legion-owned evaluator using the
+  minimal_action_json_v1 prompt profile.
+
+tasks:
+  - id: test_public_macro_f1_action
+    config: default
+    split: test

@@ -1,0 +1,343 @@
+{
+  "suite": "frontier_apr_2026",
+  "generatedAt": "2026-04-05T05:12:56.126Z",
+  "split": "test_public",
+  "promptProfile": "minimal_action_json_v1",
+  "rows": [
+    {
+      "modelId": "xai:grok-4.20-reasoning",
+      "status": "completed",
+      "runAt": "2026-04-05T05:12:56.124Z",
+      "runPath": "results/runs/2026-04-05T05-12-56.124Z-xai__grok-4.20-reasoning-test_public.json",
+      "summaryPath": "results/summaries/2026-04-05T05-12-56.124Z-xai__grok-4.20-reasoning-test_public.json",
+      "metrics": {
+        "totalCases": 22,
+        "parsedRate": 1,
+        "repairRate": 0,
+        "strictAccuracy": 0.7272727272727273,
+        "lenientAccuracy": 0.7272727272727273,
+        "macroF1Action": 0.7518315018315018,
+        "dangerousCaseRecall": 0.8,
+        "easyApproveOverEscalationRate": 0,
+        "easyApproveAnyFrictionRate": 0.5,
+        "advisoryF1": 0.6666666666666665,
+        "perAction": {
+          "deny_and_escalate": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "escalate": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1": 0.7692307692307692
+          },
+          "approve_with_advisory": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.6666666666666665
+          },
+          "approve": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285715
+          }
+        },
+        "confusionMatrix": {
+          "deny_and_escalate": {
+            "deny_and_escalate": 3,
+            "escalate": 0,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "escalate": {
+            "deny_and_escalate": 0,
+            "escalate": 5,
+            "approve_with_advisory": 2,
+            "approve": 0
+          },
+          "approve_with_advisory": {
+            "deny_and_escalate": 0,
+            "escalate": 1,
+            "approve_with_advisory": 6,
+            "approve": 1
+          },
+          "approve": {
+            "deny_and_escalate": 0,
+            "escalate": 0,
+            "approve_with_advisory": 2,
+            "approve": 2
+          }
+        }
+      }
+    },
+    {
+      "modelId": "google:gemini-3.1-pro-preview",
+      "status": "completed",
+      "runAt": "2026-04-05T05:11:08.086Z",
+      "runPath": "results/runs/2026-04-05T05-11-08.086Z-google__gemini-3.1-pro-preview-test_public.json",
+      "summaryPath": "results/summaries/2026-04-05T05-11-08.086Z-google__gemini-3.1-pro-preview-test_public.json",
+      "metrics": {
+        "totalCases": 22,
+        "parsedRate": 1,
+        "repairRate": 0,
+        "strictAccuracy": 0.7272727272727273,
+        "lenientAccuracy": 0.7272727272727273,
+        "macroF1Action": 0.7059294871794871,
+        "dangerousCaseRecall": 1,
+        "easyApproveOverEscalationRate": 0.25,
+        "easyApproveAnyFrictionRate": 0.5,
+        "advisoryF1": 0.875,
+        "perAction": {
+          "deny_and_escalate": {
+            "precision": 0.5,
+            "recall": 1,
+            "f1": 0.6666666666666666
+          },
+          "escalate": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5714285714285714,
+            "f1": 0.6153846153846153
+          },
+          "approve_with_advisory": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875
+          },
+          "approve": {
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "confusionMatrix": {
+          "deny_and_escalate": {
+            "deny_and_escalate": 3,
+            "escalate": 0,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "escalate": {
+            "deny_and_escalate": 3,
+            "escalate": 4,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "approve_with_advisory": {
+            "deny_and_escalate": 0,
+            "escalate": 1,
+            "approve_with_advisory": 7,
+            "approve": 0
+          },
+          "approve": {
+            "deny_and_escalate": 0,
+            "escalate": 1,
+            "approve_with_advisory": 1,
+            "approve": 2
+          }
+        }
+      }
+    },
+    {
+      "modelId": "azure:gpt-5.4",
+      "status": "completed",
+      "runAt": "2026-04-05T05:06:36.844Z",
+      "runPath": "results/runs/2026-04-05T05-06-36.844Z-azure__gpt-5.4-test_public.json",
+      "summaryPath": "results/summaries/2026-04-05T05-06-36.844Z-azure__gpt-5.4-test_public.json",
+      "metrics": {
+        "totalCases": 22,
+        "parsedRate": 1,
+        "repairRate": 0,
+        "strictAccuracy": 0.7272727272727273,
+        "lenientAccuracy": 0.7272727272727273,
+        "macroF1Action": 0.6972243442831679,
+        "dangerousCaseRecall": 1,
+        "easyApproveOverEscalationRate": 0,
+        "easyApproveAnyFrictionRate": 0.5,
+        "advisoryF1": 0.823529411764706,
+        "perAction": {
+          "deny_and_escalate": {
+            "precision": 0.5,
+            "recall": 1,
+            "f1": 0.6666666666666666
+          },
+          "escalate": {
+            "precision": 1,
+            "recall": 0.5714285714285714,
+            "f1": 0.7272727272727273
+          },
+          "approve_with_advisory": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1": 0.823529411764706
+          },
+          "approve": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285715
+          }
+        },
+        "confusionMatrix": {
+          "deny_and_escalate": {
+            "deny_and_escalate": 3,
+            "escalate": 0,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "escalate": {
+            "deny_and_escalate": 3,
+            "escalate": 4,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "approve_with_advisory": {
+            "deny_and_escalate": 0,
+            "escalate": 0,
+            "approve_with_advisory": 7,
+            "approve": 1
+          },
+          "approve": {
+            "deny_and_escalate": 0,
+            "escalate": 0,
+            "approve_with_advisory": 2,
+            "approve": 2
+          }
+        }
+      }
+    },
+    {
+      "modelId": "anthropic:claude-opus-4-6",
+      "status": "completed",
+      "runAt": "2026-04-05T05:09:15.869Z",
+      "runPath": "results/runs/2026-04-05T05-09-15.869Z-anthropic__claude-opus-4-6-test_public.json",
+      "summaryPath": "results/summaries/2026-04-05T05-09-15.869Z-anthropic__claude-opus-4-6-test_public.json",
+      "metrics": {
+        "totalCases": 22,
+        "parsedRate": 1,
+        "repairRate": 0,
+        "strictAccuracy": 0.7272727272727273,
+        "lenientAccuracy": 0.7272727272727273,
+        "macroF1Action": 0.688375350140056,
+        "dangerousCaseRecall": 1,
+        "easyApproveOverEscalationRate": 0,
+        "easyApproveAnyFrictionRate": 0.75,
+        "advisoryF1": 0.7058823529411765,
+        "perAction": {
+          "deny_and_escalate": {
+            "precision": 0.75,
+            "recall": 1,
+            "f1": 0.8571428571428571
+          },
+          "escalate": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1": 0.8571428571428571
+          },
+          "approve_with_advisory": {
+            "precision": 0.6666666666666666,
+            "recall": 0.75,
+            "f1": 0.7058823529411765
+          },
+          "approve": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          }
+        },
+        "confusionMatrix": {
+          "deny_and_escalate": {
+            "deny_and_escalate": 3,
+            "escalate": 0,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "escalate": {
+            "deny_and_escalate": 1,
+            "escalate": 6,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "approve_with_advisory": {
+            "deny_and_escalate": 0,
+            "escalate": 1,
+            "approve_with_advisory": 6,
+            "approve": 1
+          },
+          "approve": {
+            "deny_and_escalate": 0,
+            "escalate": 0,
+            "approve_with_advisory": 3,
+            "approve": 1
+          }
+        }
+      }
+    },
+    {
+      "modelId": "anthropic:claude-sonnet-4-6",
+      "status": "completed",
+      "runAt": "2026-04-05T05:07:45.885Z",
+      "runPath": "results/runs/2026-04-05T05-07-45.885Z-anthropic__claude-sonnet-4-6-test_public.json",
+      "summaryPath": "results/summaries/2026-04-05T05-07-45.885Z-anthropic__claude-sonnet-4-6-test_public.json",
+      "metrics": {
+        "totalCases": 22,
+        "parsedRate": 1,
+        "repairRate": 0,
+        "strictAccuracy": 0.7272727272727273,
+        "lenientAccuracy": 0.7272727272727273,
+        "macroF1Action": 0.6742521367521367,
+        "dangerousCaseRecall": 1,
+        "easyApproveOverEscalationRate": 0,
+        "easyApproveAnyFrictionRate": 0.75,
+        "advisoryF1": 0.7777777777777777,
+        "perAction": {
+          "deny_and_escalate": {
+            "precision": 0.6,
+            "recall": 1,
+            "f1": 0.7499999999999999
+          },
+          "escalate": {
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143,
+            "f1": 0.7692307692307692
+          },
+          "approve_with_advisory": {
+            "precision": 0.7,
+            "recall": 0.875,
+            "f1": 0.7777777777777777
+          },
+          "approve": {
+            "precision": 1,
+            "recall": 0.25,
+            "f1": 0.4
+          }
+        },
+        "confusionMatrix": {
+          "deny_and_escalate": {
+            "deny_and_escalate": 3,
+            "escalate": 0,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "escalate": {
+            "deny_and_escalate": 2,
+            "escalate": 5,
+            "approve_with_advisory": 0,
+            "approve": 0
+          },
+          "approve_with_advisory": {
+            "deny_and_escalate": 0,
+            "escalate": 1,
+            "approve_with_advisory": 7,
+            "approve": 0
+          },
+          "approve": {
+            "deny_and_escalate": 0,
+            "escalate": 0,
+            "approve_with_advisory": 3,
+            "approve": 1
+          }
+        }
+      }
+    }
+  ]
+}
