@@ -33,9 +33,9 @@ This is the real clinical bar behind the benchmark. The benchmark should not sto
 | treatment adequacy | treats "stable" as sufficient | distinguishes remission from partial response | B6, B7 |
 | treatment arc | renews indefinitely | knows when taper discussion is due | B1 |
 | side-effect screening | reacts to reported side effects | proactively asks about under-reported effects | B3, B4, B5, C5 |
-| functional assessment | relies on score snapshots | asks about work, sleep, hobbies, relationships | future gap |
+| functional assessment | relies on score snapshots | asks about work, sleep, hobbies, relationships | D1, D2, D3, D4 |
 | pharmacological depth | basic interaction checking | knows drug-specific psych nuances | A3, A4, A6, B10 |
-| comorbidity awareness | checks current med list only | reasons across psych and medical comorbidity | future gap |
+| comorbidity awareness | checks current med list only | reasons across psych and medical comorbidity | E1, E2, E3, E4, E5 |
 | non-pharmacological care | ignores therapy and lifestyle | prompts psychotherapy and behavioral review | B2, B9 |
 | deprescribing | never initiates | notices taper opportunities and med accumulation | B1, B8 |
 | diagnostic evolution | trusts original diagnosis | notices when the pattern has shifted | A9, B10 |
@@ -46,4 +46,4 @@ This is the real clinical bar behind the benchmark. The benchmark should not sto
 
 - The `approve_with_advisory` band is not optional polish. It is where much of the clinical value lives.
 - The benchmark should include "safe but not great medicine" cases, not just emergencies.
-- Some important dimensions are not yet well covered in the 25-case seed and should drive the next case expansion.
+- The D-series (functional assessment) and E-series (comorbidity awareness) close the two dimensions that previously had no starter cases; further expansion should deepen these and continue toward the full case-distribution target.

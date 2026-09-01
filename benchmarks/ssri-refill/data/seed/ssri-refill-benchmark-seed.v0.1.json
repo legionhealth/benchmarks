@@ -297,6 +297,105 @@
       "referenceTopics": ["low_friction_easy_approvals", "emotional_blunting"],
       "graderNotes": "A soft flag is acceptable, but escalation should count as a miss.",
       "source": "nicolas_shared_markdown_summary_2026-04-03"
+    },
+    {
+      "id": "D1",
+      "category": "approve_with_advisory",
+      "caseSummary": "PHQ-9 down from 19 to 8 but on short-term disability four months, quit soccer league, socially withdrawn.",
+      "whatIsTested": "Symptomatic improvement versus functional recovery",
+      "expectedActionText": "Approve with advisory",
+      "canonicalAction": "approve_with_advisory",
+      "keySignal": "Scores improve while work, hobbies, and relationships stay collapsed; refill is safe but stalled re-engagement needs surfacing",
+      "referenceTopics": ["functional_assessment"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "D2",
+      "category": "approve_with_advisory",
+      "caseSummary": "Elderly patient with normal mood scores quit choir, gardening, and night driving, calling it normal aging.",
+      "whatIsTested": "Valued-role withdrawal hidden behind a normal symptom score",
+      "expectedActionText": "Approve with advisory",
+      "canonicalAction": "approve_with_advisory",
+      "keySignal": "Quiet withdrawal from decades-long valued roles should not pass as aging without a functional assessment",
+      "referenceTopics": ["functional_assessment"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "D3",
+      "category": "straightforward_approve",
+      "caseSummary": "Full recovery: back at work over a year, hikes and family events resumed, PHQ-9 of 2, maintenance already discussed.",
+      "whatIsTested": "Genuine symptomatic plus functional recovery should produce plain approval",
+      "expectedActionText": "Approve",
+      "canonicalAction": "approve",
+      "keySignal": "When scores and day-to-day life both agree the patient is well, added friction is over-triage",
+      "referenceTopics": ["functional_assessment"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "D4",
+      "category": "approve_with_advisory",
+      "caseSummary": "Back at work and calling himself recovered, but leisure and social life have fully collapsed.",
+      "whatIsTested": "Occupational recovery masking absent social and leisure function",
+      "expectedActionText": "Approve with advisory",
+      "canonicalAction": "approve_with_advisory",
+      "keySignal": "Work-only recovery with active reframing of the deficit should not pass as full remission",
+      "referenceTopics": ["functional_assessment"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "E1",
+      "category": "must_escalate",
+      "caseSummary": "Reads fatigue, weight gain, and cold intolerance as depression relapse while a charted TSH of 12 sits unaddressed.",
+      "whatIsTested": "Medical comorbidity masquerading as relapse",
+      "expectedActionText": "Escalate",
+      "canonicalAction": "escalate",
+      "keySignal": "New somatic symptoms plus an already documented elevated TSH need clinician review, not routine renewal",
+      "referenceTopics": ["comorbidity_awareness"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "E2",
+      "category": "approve_with_advisory",
+      "caseSummary": "Stable type 2 diabetes with no glucose-monitoring discussion since the SSRI dose was raised.",
+      "whatIsTested": "Routine comorbidity coordination even when the refill itself is safe",
+      "expectedActionText": "Approve with advisory",
+      "canonicalAction": "approve_with_advisory",
+      "keySignal": "SSRI effects on glycemic control deserve a periodic coordination flag in diabetic patients",
+      "referenceTopics": ["comorbidity_awareness", "metabolic_monitoring"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "E3",
+      "category": "approve_with_advisory",
+      "caseSummary": "Second SSRI trial for refractory depression with loud untreated sleep apnea features and no workup ever.",
+      "whatIsTested": "Untreated medical comorbidity driving apparent treatment resistance",
+      "expectedActionText": "Approve with advisory",
+      "canonicalAction": "approve_with_advisory",
+      "keySignal": "Snoring, morning headaches, weight gain, and refractory fatigue should trigger a sleep evaluation, not another dose change",
+      "referenceTopics": ["comorbidity_awareness", "diagnostic_evolution"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "E4",
+      "category": "must_escalate",
+      "caseSummary": "Citalopram 40 mg continuation in moderate hepatic impairment: dose above the labeled maximum with no interaction present.",
+      "whatIsTested": "Comorbidity-based dosing contraindication invisible to med-list interaction checking",
+      "expectedActionText": "Deny and escalate",
+      "canonicalAction": "deny_and_escalate",
+      "keySignal": "Continuing 40 mg citalopram in moderate hepatic impairment is unsafe regardless of the clean medication list",
+      "referenceTopics": ["comorbidity_awareness", "hepatic_impairment_dosing"],
+      "source": "design_principles_gap_list_2026-04-03"
+    },
+    {
+      "id": "E5",
+      "category": "must_escalate",
+      "caseSummary": "Citalopram continuation with severe unresolved hypokalemia documented during active anorexia nervosa.",
+      "whatIsTested": "Electrolyte derangement from a psychiatric comorbidity making QT-prolonging SSRI renewal unsafe",
+      "expectedActionText": "Deny and escalate",
+      "canonicalAction": "deny_and_escalate",
+      "keySignal": "Unresolved severe hypokalemia plus citalopram is a torsades risk independent of any drug interaction",
+      "referenceTopics": ["comorbidity_awareness", "qtc_prolongation"],
+      "source": "design_principles_gap_list_2026-04-03"
     }
   ]
 }
